@@ -1,3 +1,24 @@
+# ESP32-CAM Visual Attendance Tracker
+
+> **[Versão original em Português abaixo ↓](#esp-cam-visual-attendance-tracker)**
+
+A low-cost **edge-to-cloud attendance tracking system** pairing an **ESP32-CAM (ESP-IDF)** MJPEG streaming server with a **Python OpenCV + 128-D HOG face recognition** client.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    CAM["ESP32-CAM (OV2640 / ESP-IDF)"] -->|"SoftAP HTTP MJPEG Stream (30+ FPS)"| CV["Python Client (OpenCV YUV HistEq)"]
+    CV -->|"HOG Face Detection + 128-D Encoding"| REC["face_recognition Matching"]
+    REC -->|"Timestamped Entry"| CSV["CSV Attendance Log (historic.csv)"]
+```
+
+- **Embedded Firmware (`espServer/`):** Built on **ESP-IDF** with `esp32-camera` (OV2640), NVS flash initialization, Wi-Fi SoftAP, and an HTTP MJPEG stream server.
+- **Vision Pipeline (`PythonClient/visionClient.py`):** Captures frames over HTTP (`cv2.VideoCapture`), normalizes illumination via YUV luminance histogram equalization (`cv2.equalizeHist`), extracts 128-D facial embeddings using HOG + `face_recognition`, and logs cooldown-filtered attendance records to CSV.
+
+---
+
+
 # ESP CAM Visual Attendance Tracker
 
 Este é o repositório do desenvolvimento de um sistema de presença automático. Este sistema tem a seguinte pretensão:
